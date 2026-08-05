@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Survey - Kimbel Engage</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="tokens.css" />
+</head>
+<body>
+  <div class="survey-shell">
+    <div class="survey-top">
+      <a class="logo" href="abbe-dashboard.html" style="text-decoration:none;color:inherit;display:flex;gap:10px;align-items:center;font-weight:700">
+        <span class="logo-mark">K</span> Kimbel
+      </a>
+      <span style="font-size:13px;color:var(--text-muted)">2025 Engagement</span>
+    </div>
+
+    <div class="survey-main">
+      <div class="survey-card">
+        <div class="progress-track"><div class="progress-fill"></div></div>
+        <p class="progress-label">Question 18 of 73 · about 12 min left</p>
+
+        <p class="lede-eyebrow">Teamwork</p>
+        <h1 style="font-size:24px;margin:0 0 8px">I feel comfortable speaking up when something isn’t safe.</h1>
+        <p style="margin:0;color:var(--text-muted);font-size:14px">Tap one. Answers are combined before leaders see them.</p>
+
+        <div class="likert-stack">
+          <label><input type="radio" name="r" /> Strongly disagree</label>
+          <label><input type="radio" name="r" /> Disagree</label>
+          <label><input type="radio" name="r" checked /> Neutral</label>
+          <label><input type="radio" name="r" /> Agree</label>
+          <label><input type="radio" name="r" /> Strongly agree</label>
+        </div>
+
+        <div class="survey-actions">
+          <button type="button" class="btn btn--secondary">Back</button>
+          <button type="button" class="btn btn--primary btn--lg">Continue</button>
+        </div>
+      </div>
+    </div>
+    <p class="footer-note">UI sample · not a live survey · <a href="abbe-dashboard.html">Overview</a></p>
+  </div>
+</body>
+</html>

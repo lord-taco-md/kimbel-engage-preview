@@ -1,0 +1,235 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Example slides - our style</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="tokens.css" />
+  <style>
+    .page { max-width: 960px; margin: 0 auto; padding: 24px 20px 64px; }
+    .slide-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #fff;
+      border: 1px solid var(--border-card);
+      border-radius: 10px;
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 28px;
+    }
+    .accent-bar { height: 6px; background: var(--accent); }
+    .sf-body { flex: 1; padding: 28px 32px 20px; display: flex; flex-direction: column; min-height: 0; }
+    .sf-eye { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-hover); margin: 0 0 6px; }
+    .sf-title { font-size: 26px; font-weight: 750; letter-spacing: -0.02em; margin: 0 0 16px; line-height: 1.15; }
+    .sf-foot {
+      display: flex; justify-content: space-between; padding: 10px 32px;
+      border-top: 1px solid var(--border); background: var(--surface-sunken);
+      font-size: 11px; color: var(--text-muted);
+    }
+    .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+    .kpi-mini { background: var(--surface-sunken); border-radius: 8px; padding: 10px 12px; }
+    .kpi-mini .l { font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); }
+    .kpi-mini .v { font-size: 22px; font-weight: 750; font-variant-numeric: tabular-nums; }
+    .two-col { display: grid; grid-template-columns: 1.1fr 1fr; gap: 20px; flex: 1; min-height: 0; }
+    .bullets { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.45; }
+    .bullets li { margin-bottom: 6px; }
+    .bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 12px; }
+    .bar-row .lab { width: 140px; color: var(--text-muted); flex-shrink: 0; }
+    .bar-track { flex: 1; height: 14px; background: var(--surface-sunken); border-radius: 4px; overflow: hidden; }
+    .bar-fill { height: 100%; background: #0D9488; border-radius: 4px; }
+    .bar-row .val { width: 36px; text-align: right; font-weight: 650; font-variant-numeric: tabular-nums; }
+    .bar-row .nums {
+      display: grid;
+      grid-template-columns: 42px 42px 48px;
+      gap: 4px;
+      width: auto;
+      flex-shrink: 0;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-weight: 650;
+      white-space: nowrap;
+      align-items: baseline;
+    }
+    .bar-row .nums .delta { color: var(--status-ok); font-weight: 700; margin-left: 0; }
+    .bar-row .nums .delta-dn { color: var(--status-bad); font-weight: 700; }
+    .quote-box {
+      background: var(--surface-sunken); border-left: 3px solid var(--accent);
+      padding: 10px 12px; border-radius: 0 8px 8px 0; font-size: 12px; margin-top: 8px;
+    }
+    .caption { font-size: 12px; color: var(--text-muted); margin: 0 0 16px; max-width: 62ch; }
+    .title-slide .sf-body { justify-content: center; }
+    .title-slide .sf-title { font-size: 36px; margin-bottom: 8px; }
+    .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .compare-card { background: var(--surface-sunken); border-radius: 10px; padding: 14px; }
+    .compare-card h3 { margin: 0 0 8px; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <a class="logo" href="abbe-dashboard.html"><span class="logo-mark">K</span> Kimbel</a>
+    <span class="header-divider" aria-hidden="true"></span>
+    <nav class="header-nav" aria-label="Primary">
+      <a class="product-link" href="abbe-dashboard.html">Engage</a>
+      <a href="abbe-dashboard.html">Overview</a>
+      <a href="abbe-results.html">Items</a>
+      <a href="slides.html">Slides</a>
+      <a class="active" href="slide-examples.html">Examples</a>
+    </nav>
+    <div class="header-spacer"></div>
+    <a class="btn btn--secondary btn--sm" href="slides.html">â† Deck builder</a>
+  </header>
+
+  <div class="page">
+    <div class="lede">
+      <p class="lede-eyebrow">Mapped from 2025 results</p>
+      <h1>Example slides</h1>
+      <p class="caption">Leadership story beats with labeled numbers and real open-end quotes.</p>
+      <p class="data-note"><strong>Sample pack.</strong> Figures based on the 2025 wave. Quotes are real employee comments from the 2025 open-ends.</p>
+    </div>
+
+    <!-- 1 Title -->
+    <div class="slide-frame title-slide">
+      <div class="accent-bar"></div>
+      <div class="sf-body">
+        <p class="sf-eye">Kimbel Â· Engage</p>
+        <h2 class="sf-title">2025 Employee Engagement Survey</h2>
+        <p style="margin:0;font-size:16px;color:var(--text-muted)">Executive session Â· January 6, 2026</p>
+      </div>
+      <div class="sf-foot"><span>Confidential</span><span>Wave Oct 28 - Nov 17, 2025</span><span>1</span></div>
+    </div>
+
+    <!-- 2 Exec summary -->
+    <div class="slide-frame">
+      <div class="accent-bar"></div>
+      <div class="sf-body">
+        <p class="sf-eye">Executive summary</p>
+        <h2 class="sf-title">Strong participation; favorability held at 4.28</h2>
+        <div class="kpi-row">
+          <div class="kpi-mini"><div class="l">Response rate</div><div class="v">75%</div></div>
+          <div class="kpi-mini"><div class="l">Respondents</div><div class="v">613</div></div>
+          <div class="kpi-mini"><div class="l">Favorability</div><div class="v">4.28</div></div>
+          <div class="kpi-mini"><div class="l">Questions</div><div class="v">73</div></div>
+        </div>
+        <ul class="bullets">
+          <li>Favorability <strong>unchanged vs 2024</strong>; Training up third year in a row; safety stays highly favorable.</li>
+          <li>Pay remains least favorable; PTO improved YoY but still soft.</li>
+          <li>New in 2025: acquisition employees + Supervisor category; Legacy vs Acquisition is roster-assigned.</li>
+        </ul>
+        <div class="quote-box" style="margin-top:12px">â€œI trust the leadership and have seen a great emphasis in culture that has improved year after year.â€</div>
+      </div>
+      <div class="sf-foot"><span>Kimbel Â· Engage</span><span>Employee quote Â· open-ends</span><span>3</span></div>
+    </div>
+
+    <!-- 3 Highs lows -->
+    <div class="slide-frame">
+      <div class="accent-bar"></div>
+      <div class="sf-body">
+        <p class="sf-eye">Survey highlights</p>
+        <h2 class="sf-title">Highest and lowest rated items</h2>
+        <div class="two-col">
+          <div>
+            <p style="margin:0 0 8px;font-size:12px;font-weight:700;color:var(--status-ok)">Highest</p>
+            <div class="bar-row"><span class="lab">No sexual harassment*</span><div class="bar-track"><div class="bar-fill" style="width:98%"></div></div><span class="val">4.92</span></div>
+            <div class="bar-row"><span class="lab">No discrimination*</span><div class="bar-track"><div class="bar-fill" style="width:97%"></div></div><span class="val">4.83</span></div>
+            <div class="bar-row"><span class="lab">Physically safe</span><div class="bar-track"><div class="bar-fill" style="width:91%"></div></div><span class="val">4.57</span></div>
+            <p style="margin:8px 0 0;font-size:10px;color:var(--text-faint)">*5 = never Â· reverse-coded</p>
+          </div>
+          <div>
+            <p style="margin:0 0 8px;font-size:12px;font-weight:700;color:var(--status-warn)">Lowest</p>
+            <div class="bar-row"><span class="lab">Fair compensation</span><div class="bar-track"><div class="bar-fill" style="width:75%;background:#C2410C"></div></div><span class="val">3.75</span></div>
+            <div class="bar-row"><span class="lab">Work-life balance</span><div class="bar-track"><div class="bar-fill" style="width:78%;background:#C2410C"></div></div><span class="val">3.89</span></div>
+            <div class="bar-row"><span class="lab">Satisfied with PTO</span><div class="bar-track"><div class="bar-fill" style="width:79%;background:#C2410C"></div></div><span class="val">3.94</span></div>
+            <div class="quote-box">â€œCompetitive Pay, as time goes by the cost of living continues to rise.â€</div>
+          </div>
+        </div>
+      </div>
+      <div class="sf-foot"><span>Kimbel Â· Engage</span><span>Highest and lowest rated</span><span>10</span></div>
+    </div>
+
+    <!-- 4 Movers -->
+    <div class="slide-frame">
+      <div class="accent-bar"></div>
+      <div class="sf-body">
+        <p class="sf-eye">Biggest changes 2024 â†’ 2025</p>
+        <h2 class="sf-title">Largest item increases</h2>
+        <div class="bar-row"><span class="lab">Onboarding / training*</span><div class="bar-track"><div class="bar-fill" style="width:70%"></div></div><span class="nums"><span>4.05</span><span>4.39</span><span class="delta">+0.34</span></span></div>
+        <div class="bar-row"><span class="lab">Satisfied with PTO</span><div class="bar-track"><div class="bar-fill" style="width:47%"></div></div><span class="nums"><span>3.78</span><span>3.94</span><span class="delta">+0.16</span></span></div>
+        <div class="bar-row"><span class="lab">Soft-skills training</span><div class="bar-track"><div class="bar-fill" style="width:58%"></div></div><span class="nums"><span>4.06</span><span>4.17</span><span class="delta">+0.11</span></span></div>
+        <div class="quote-box">â€œHaving a clear path to moving up helps me to understand and focus on where I need to improve myself.â€</div>
+        <p style="margin:10px 0 0;font-size:11px;color:var(--text-muted)">*2025 split onboarding into two questions. Employee quote from the 2025 open-ends.</p>
+      </div>
+      <div class="sf-foot"><span>Kimbel Â· Engage</span><span>Largest increases Â· 2024 vs 2025</span><span>11</span></div>
+    </div>
+
+    <!-- 4b Decreases -->
+    <div class="slide-frame">
+      <div class="accent-bar"></div>
+      <div class="sf-body">
+        <p class="sf-eye">Biggest changes 2024 â†’ 2025</p>
+        <h2 class="sf-title">Largest item decreases</h2>
+        <div class="bar-row"><span class="lab">Career advancement expected</span><div class="bar-track"><div class="bar-fill" style="width:50%;background:#B91C1C"></div></div><span class="nums"><span>4.14</span><span>4.01</span><span class="delta-dn">âˆ’0.13</span></span></div>
+        <div class="bar-row"><span class="lab">Room to advance</span><div class="bar-track"><div class="bar-fill" style="width:52%;background:#B91C1C"></div></div><span class="nums"><span>4.14</span><span>4.03</span><span class="delta-dn">âˆ’0.11</span></span></div>
+        <div class="bar-row"><span class="lab">Sense of belonging</span><div class="bar-track"><div class="bar-fill" style="width:62%;background:#B91C1C"></div></div><span class="nums"><span>4.33</span><span>4.24</span><span class="delta-dn">âˆ’0.09</span></span></div>
+        <div class="quote-box">â€œA more clear and precise path for growth.â€</div>
+        <p style="margin:10px 0 0;font-size:11px;color:var(--text-muted)">Employee quote from the 2025 open-ends.</p>
+      </div>
+      <div class="sf-foot"><span>Kimbel Â· Engage</span><span>Largest decreases Â· 2024 vs 2025</span><span></span></div>
+    </div>
+
+    <!-- 5 Category + quotes -->
+    <div class="slide-frame">
+      <div class="accent-bar"></div>
+      <div class="sf-body">
+        <p class="sf-eye">Purpose &amp; values Â· open-ends</p>
+        <h2 class="sf-title">Themes with evidence</h2>
+        <div class="two-col">
+          <div>
+            <p style="margin:0 0 8px;font-size:13px">Top themes: <strong>accountability</strong>, <strong>communication</strong> (office â†” field), <strong>growth paths</strong>.</p>
+            <div class="bar-row"><span class="lab">Accountability</span><div class="bar-track"><div class="bar-fill" style="width:70%"></div></div><span class="val">1</span></div>
+            <div class="bar-row"><span class="lab">Communication</span><div class="bar-track"><div class="bar-fill" style="width:55%"></div></div><span class="val">2</span></div>
+            <div class="bar-row"><span class="lab">Growth paths</span><div class="bar-track"><div class="bar-fill" style="width:40%"></div></div><span class="val">3</span></div>
+          </div>
+          <div>
+            <div class="quote-box">â€œHold everyone accountable to these values.â€</div>
+            <div class="quote-box">â€œBetter communication between office and field staff.â€</div>
+            <div class="quote-box">â€œCommunicate better on promotions or new upcoming opportunitiesâ€¦ show steps to reach a certain position.â€</div>
+            <p style="margin:10px 0 0;font-size:10px;color:var(--text-faint)">Employee quotes from the 2025 open-ends</p>
+          </div>
+        </div>
+      </div>
+      <div class="sf-foot"><span>Kimbel Â· Engage</span><span>Themes with quotes</span><span></span></div>
+    </div>
+
+    <!-- 6 Legacy vs Acq -->
+    <div class="slide-frame">
+      <div class="accent-bar"></div>
+      <div class="sf-body">
+        <p class="sf-eye">Legacy vs Acquisition</p>
+        <h2 class="sf-title">Acquisition favorability higher across categories</h2>
+        <div class="compare-grid">
+          <div class="compare-card">
+            <h3>Legacy Â· ~80%</h3>
+            <p style="margin:0;font-size:28px;font-weight:750">4.26</p>
+            <p style="margin:4px 0 0;font-size:12px;color:var(--text-muted)">Overall survey average</p>
+          </div>
+          <div class="compare-card">
+            <h3>Acquisition Â· ~20%</h3>
+            <p style="margin:0;font-size:28px;font-weight:750">4.40</p>
+            <p style="margin:4px 0 0;font-size:12px;color:var(--text-muted)">Overall average Â· +0.14 vs Legacy</p>
+          </div>
+        </div>
+        <div class="quote-box" style="margin-top:12px">â€œTime. Being with one company for as long as I have, it takes time to fully trustâ€¦â€</div>
+        <p style="margin:10px 0 0;font-size:12px;color:var(--text-muted)">Assigned from the roster (not self-selected). Employee quote from the 2025 open-ends.</p>
+      </div>
+      <div class="sf-foot"><span>Kimbel Â· Engage</span><span>Legacy vs Acquisition</span><span></span></div>
+    </div>
+
+    <p class="footer-note"><a href="slides.html">â† Deck builder</a> Â· <a href="Kimbel-Engage-2025-Exec-Export-SAMPLE.pdf">Sample PDF</a></p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Engage Overview - Abbe preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="tokens.css" />
+  <style>
+    .hint {
+      background: var(--accent-dim);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      margin-bottom: 16px;
+      max-width: 72ch;
+    }
+    .bar-chart { display: flex; flex-direction: column; gap: 10px; }
+    .bar-chart .row { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+    .bar-chart .lab { width: 140px; color: var(--text-muted); flex-shrink: 0; }
+    .bar-chart .track { flex: 1; height: 16px; background: var(--surface-sunken); border-radius: 4px; overflow: hidden; }
+    .bar-chart .fill { height: 100%; background: var(--viz-1); border-radius: 4px; transition: width 0.25s ease; }
+    .bar-chart .val { width: 44px; text-align: right; font-weight: 650; font-variant-numeric: tabular-nums; }
+    .kpi-value, .kpi-delta { transition: opacity 0.15s ease; }
+    select.select:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <a class="logo" href="abbe-dashboard.html"><span class="logo-mark">K</span> Kimbel</a>
+    <span class="header-divider" aria-hidden="true"></span>
+    <nav class="header-nav" aria-label="Primary">
+      <a class="product-link" href="abbe-dashboard.html">Engage</a>
+      <a class="active" href="abbe-dashboard.html">Overview</a>
+      <a href="abbe-results.html">Items</a>
+      <a href="ai-themes.html">Themes</a>
+      <a href="slides.html">Slides</a>
+    </nav>
+    <div class="header-spacer"></div>
+    <span class="user-chip"><span class="avatar">AH</span> Preview</span>
+  </header>
+
+  <main class="layout layout--wide">
+    <div class="lede">
+      <p class="lede-eyebrow">Abbe package · interactive preview</p>
+      <h1>Overview</h1>
+      <p>High-level results for the wave. Change Legacy / Acquisition to update the numbers below.</p>
+      <p class="data-note"><strong>Sample data.</strong> Based on the 2025 wave. Not a live system extract. eNPS values are approximate.</p>
+    </div>
+
+    <div class="hint">
+      Set <em>Legacy / Acquisition</em> to Legacy or Acquisition. Small groups stay suppressed when n is too low.
+    </div>
+
+    <div class="filter-bar">
+      <div class="field">
+        <label class="field-label" for="wave">Wave</label>
+        <select class="select" id="wave" disabled>
+          <option>2025 Annual</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="field-label" for="seg">Legacy / Acquisition</label>
+        <select class="select" id="seg">
+          <option value="all">All</option>
+          <option value="legacy">Legacy</option>
+          <option value="acq">Acquisition</option>
+        </select>
+      </div>
+    </div>
+    <div class="filter-chips" id="chips">
+      <button type="button" class="chip" id="chip-wave">Wave: 2025</button>
+      <button type="button" class="chip" id="chip-seg" hidden>Segment <span class="x">×</span></button>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <p class="kpi-label">Participation</p>
+        <p class="kpi-value tabular" id="kpi-part">75%</p>
+        <span class="kpi-delta up" id="kpi-part-d">613 of 814 invited</span>
+      </div>
+      <div class="kpi">
+        <p class="kpi-label">Favorability (mean)</p>
+        <p class="kpi-value tabular" id="kpi-fav">4.28</p>
+        <span class="kpi-delta neutral" id="kpi-fav-d">Same as 2024</span>
+      </div>
+      <div class="kpi">
+        <p class="kpi-label">eNPS</p>
+        <p class="kpi-value tabular" id="kpi-enps">+18</p>
+        <span class="kpi-delta" id="kpi-enps-d">Illustrative</span>
+      </div>
+      <div class="kpi">
+        <p class="kpi-label">Responses (n)</p>
+        <p class="kpi-value tabular" id="kpi-n">613</p>
+        <span class="kpi-delta neutral" id="kpi-n-d">Filter: All</span>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <section class="card">
+        <div class="card-head"><h2>Favorability by category</h2><span class="badge badge--neutral">0 to 5</span></div>
+        <div class="card-body">
+          <div class="bar-chart" id="cat-chart"></div>
+        </div>
+      </section>
+      <section class="card">
+        <div class="card-head"><h2>Highest / lowest items</h2><span class="badge badge--neutral">0 to 5</span></div>
+        <div class="card-body">
+          <p style="margin:0 0 8px;font-size:12px;font-weight:700;color:var(--status-ok)">Highest</p>
+          <div class="bar-chart" id="high-chart"></div>
+          <p style="margin:14px 0 8px;font-size:12px;font-weight:700;color:var(--status-warn)">Lowest</p>
+          <div class="bar-chart" id="low-chart"></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="card" style="margin:16px 0 24px">
+      <div class="card-head">
+        <h2>Segment detail</h2>
+        <span class="badge badge--info" id="table-note">Showing all segments</span>
+      </div>
+      <div class="table-wrap" style="border:none;box-shadow:none;border-radius:0">
+        <table class="data">
+          <thead>
+            <tr>
+              <th>Segment</th>
+              <th class="num">n</th>
+              <th class="num">Favorability</th>
+              <th class="num">vs All</th>
+              <th>Note</th>
+            </tr>
+          </thead>
+          <tbody id="seg-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <p class="footer-note"><a href="abbe-results.html">Question-by-question results →</a> </p>
+  </main>
+
+  <script>
+    const DATA = {
+      all: {
+        part: "75%", partD: "613 of 814 invited",
+        fav: "4.28", favD: "Same as 2024",
+        enps: "+18", enpsD: "Illustrative",
+        n: "613", nD: "Filter: All",
+        cats: [
+          { lab: "Purpose & values", v: 4.37 },
+          { lab: "Direct leadership", v: 4.30 },
+          { lab: "Work environment", v: 4.35 },
+          { lab: "Training", v: 4.29 },
+          { lab: "Pay & benefits", v: 4.01 },
+          { lab: "Trust & belonging", v: 4.29 },
+        ],
+        high: [
+          { lab: "No sexual harassment*", v: 4.92 },
+          { lab: "No discrimination*", v: 4.83 },
+          { lab: "Physically safe", v: 4.57 },
+        ],
+        low: [
+          { lab: "Fair compensation", v: 3.75 },
+          { lab: "Work-life balance", v: 3.89 },
+          { lab: "Satisfied with PTO", v: 3.94 },
+        ],
+        tableNote: "Showing all segments",
+      },
+      legacy: {
+        part: "-", partD: "Share of wave ~80%",
+        fav: "4.26", favD: "−0.02 vs All",
+        enps: "+16", enpsD: "Illustrative",
+        n: "~490", nD: "Filter: Legacy",
+        cats: [
+          { lab: "Purpose & values", v: 4.26 },
+          { lab: "Direct leadership", v: 4.30 },
+          { lab: "Work environment", v: 4.39 },
+          { lab: "Training", v: 4.22 },
+          { lab: "Pay & benefits", v: 3.97 },
+          { lab: "Trust & belonging", v: 4.26 },
+        ],
+        high: [
+          { lab: "No sexual harassment*", v: 4.90 },
+          { lab: "No discrimination*", v: 4.81 },
+          { lab: "Physically safe", v: 4.55 },
+        ],
+        low: [
+          { lab: "Fair compensation", v: 3.72 },
+          { lab: "Work-life balance", v: 3.85 },
+          { lab: "Satisfied with PTO", v: 3.90 },
+        ],
+        tableNote: "Legacy only",
+      },
+      acq: {
+        part: "-", partD: "Share of wave ~20%",
+        fav: "4.40", favD: "+0.12 vs All",
+        enps: "+24", enpsD: "Illustrative",
+        n: "~123", nD: "Filter: Acquisition",
+        cats: [
+          { lab: "Purpose & values", v: 4.40 },
+          { lab: "Direct leadership", v: 4.46 },
+          { lab: "Work environment", v: 4.46 },
+          { lab: "Training", v: 4.40 },
+          { lab: "Pay & benefits", v: 4.16 },
+          { lab: "Trust & belonging", v: 4.39 },
+        ],
+        high: [
+          { lab: "No sexual harassment*", v: 4.95 },
+          { lab: "No discrimination*", v: 4.88 },
+          { lab: "Physically safe", v: 4.62 },
+        ],
+        low: [
+          { lab: "Fair compensation", v: 3.88 },
+          { lab: "Work-life balance", v: 4.02 },
+          { lab: "Satisfied with PTO", v: 4.05 },
+        ],
+        tableNote: "Acquisition only",
+      },
+    };
+
+    const TABLE = [
+      { id: "legacy", name: "Legacy", n: "~490", fav: "4.26", vs: "−0.02", note: "Roster-assigned" },
+      { id: "acq", name: "Acquisition", n: "~123", fav: "4.40", vs: "+0.12", note: "Higher across categories" },
+      { id: "small", name: "Small site group", n: "4", fav: "Suppressed", vs: "-", note: "Small n", suppress: true },
+    ];
+
+    function bars(el, rows) {
+      el.innerHTML = rows.map((r) => {
+        const pct = Math.max(0, Math.min(100, (r.v / 5) * 100));
+        return `<div class="row"><span class="lab">${r.lab}</span><div class="track"><div class="fill" style="width:${pct}%"></div></div><span class="val">${r.v.toFixed(2)}</span></div>`;
+      }).join("");
+    }
+
+    function renderTable(seg) {
+      const body = document.getElementById("seg-body");
+      const rows = seg === "all" ? TABLE : TABLE.filter((t) => t.id === seg || t.suppress);
+      body.innerHTML = rows.map((t) => {
+        const favClass = t.suppress ? "num suppressed" : "num";
+        const badge = t.suppress
+          ? `<span class="badge badge--info">Small n</span>`
+          : `<span class="badge badge--neutral">${t.note}</span>`;
+        return `<tr>
+          <td>${t.name}</td>
+          <td class="num">${t.n}</td>
+          <td class="${favClass}">${t.fav}</td>
+          <td class="num">${t.vs}</td>
+          <td>${badge}</td>
+        </tr>`;
+      }).join("");
+    }
+
+    function apply(seg) {
+      const d = DATA[seg];
+      document.getElementById("kpi-part").textContent = d.part;
+      document.getElementById("kpi-part-d").textContent = d.partD;
+      document.getElementById("kpi-fav").textContent = d.fav;
+      document.getElementById("kpi-fav-d").textContent = d.favD;
+      document.getElementById("kpi-enps").textContent = d.enps;
+      document.getElementById("kpi-enps-d").textContent = d.enpsD;
+      document.getElementById("kpi-n").textContent = d.n;
+      document.getElementById("kpi-n-d").textContent = d.nD;
+      document.getElementById("table-note").textContent = d.tableNote;
+      bars(document.getElementById("cat-chart"), d.cats);
+      bars(document.getElementById("high-chart"), d.high);
+      bars(document.getElementById("low-chart"), d.low);
+      renderTable(seg);
+
+      const chip = document.getElementById("chip-seg");
+      if (seg === "all") {
+        chip.hidden = true;
+        chip.setAttribute("aria-hidden", "true");
+        chip.textContent = "";
+      } else {
+        chip.hidden = false;
+        chip.removeAttribute("aria-hidden");
+        chip.innerHTML = `Segment: ${seg === "legacy" ? "Legacy" : "Acquisition"} <span class="x">×</span>`;
+      }
+    }
+
+    const segEl = document.getElementById("seg");
+    segEl.addEventListener("change", () => apply(segEl.value));
+    document.getElementById("chip-seg").addEventListener("click", () => {
+      segEl.value = "all";
+      apply("all");
+    });
+
+    apply("all");
+  </script>
+</body>
+</html>

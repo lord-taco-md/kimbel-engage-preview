@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Exec pack - Slides</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="tokens.css" />
+  <style>
+    .slides-layout {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr) 300px;
+      gap: 16px;
+      align-items: start;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 20px 24px 48px;
+    }
+    @media (max-width: 1100px) {
+      .slides-layout { grid-template-columns: 1fr; }
+    }
+    .outline-list { list-style: none; margin: 0; padding: 0; }
+    .outline-list li {
+      display: flex; align-items: flex-start; gap: 8px;
+      padding: 8px 10px; border-radius: 10px; margin-bottom: 4px;
+      font-size: 13px; cursor: default;
+    }
+    .outline-list li:hover { background: var(--surface-sunken); }
+    .outline-list li.on { background: var(--accent-dim); font-weight: 650; }
+    .outline-list input { margin-top: 2px; accent-color: var(--accent); }
+    .outline-section {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+      color: var(--text-muted); margin: 14px 0 6px; padding: 0 10px;
+    }
+    .stage {
+      background: #dfe3e8;
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+    }
+    .slide-16x9 {
+      width: 100%;
+      max-width: 720px;
+      aspect-ratio: 16 / 9;
+      background: var(--surface);
+      border-radius: 8px;
+      box-shadow: 0 8px 28px rgba(21, 32, 43, 0.15);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--border-card);
+    }
+    .slide-top {
+      height: 6px;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+    .slide-body {
+      flex: 1;
+      padding: 22px 26px 18px;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    .slide-eyebrow {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--accent-hover); margin: 0 0 6px;
+    }
+    .slide-title {
+      font-size: 22px; font-weight: 750; letter-spacing: -0.02em; margin: 0 0 14px; line-height: 1.2;
+    }
+    .slide-kpis {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px;
+    }
+    .slide-kpi {
+      background: var(--surface-sunken); border-radius: 8px; padding: 8px 10px;
+    }
+    .slide-kpi .l { font-size: 9px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); }
+    .slide-kpi .v { font-size: 18px; font-weight: 750; font-variant-numeric: tabular-nums; }
+    .slide-bullets { margin: 0; padding-left: 18px; font-size: 12px; color: var(--text); line-height: 1.45; }
+    .slide-bullets li { margin-bottom: 6px; }
+    .slide-cite { font-size: 9px; color: var(--text-faint); margin-top: auto; padding-top: 8px; }
+    .slide-footer-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 8px 26px; border-top: 1px solid var(--border); font-size: 10px; color: var(--text-muted);
+      background: var(--surface-sunken);
+    }
+    .ai-panel .chat-messages { min-height: 280px; max-height: 360px; }
+    .prompt-chips { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+    .toolbar {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+      max-width: 1440px; margin: 0 auto; padding: 16px 24px 0;
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <a class="logo" href="abbe-dashboard.html"><span class="logo-mark">K</span> Kimbel</a>
+    <span class="header-divider" aria-hidden="true"></span>
+    <nav class="header-nav" aria-label="Primary">
+      <a class="product-link" href="abbe-dashboard.html">Engage</a>
+      <a href="abbe-dashboard.html">Overview</a>
+      <a href="abbe-results.html">Items</a>
+      <a href="ai-themes.html">Themes</a>
+      <a class="active" href="slides.html">Slides</a>
+    </nav>
+    <div class="header-spacer"></div>
+    <button type="button" class="btn btn--secondary btn--sm">Export PPTX</button>
+    <span class="user-chip"><span class="avatar">AH</span> Preview</span>
+  </header>
+
+  <div class="toolbar">
+    <div class="lede" style="margin:0;flex:1">
+      <p class="lede-eyebrow" style="margin:0">2025 wave · Exec pack</p>
+      <h1 style="font-size:22px;margin:4px 0 0">Build the leadership deck</h1>
+      <p class="data-note" style="margin:6px 0 0">Sample preview. Figures based on the 2025 wave, not a live extract.</p>
+    </div>
+    <a class="btn btn--ghost btn--sm" href="slide-examples.html">Example slides →</a>
+    <button type="button" class="btn btn--primary btn--sm">Export PPTX</button>
+  </div>
+
+  <div class="slides-layout">
+    <!-- Outline -->
+    <aside class="card">
+      <div class="card-head"><h2>Deck outline</h2></div>
+      <div class="card-body" style="padding-top:8px">
+        <p class="outline-section">Core pack (from their agenda)</p>
+        <ul class="outline-list">
+          <li><input type="checkbox" checked disabled /><span>Title</span></li>
+          <li><input type="checkbox" checked /><span>Agenda</span></li>
+          <li class="on"><input type="checkbox" checked /><span>Executive summary</span></li>
+          <li><input type="checkbox" checked /><span>Demographics overview</span></li>
+          <li><input type="checkbox" checked /><span>Highs &amp; lows</span></li>
+          <li><input type="checkbox" checked /><span>Biggest movers YoY</span></li>
+          <li><input type="checkbox" checked /><span>3-year category trends</span></li>
+          <li><input type="checkbox" checked /><span>eNPS</span></li>
+          <li><input type="checkbox" checked /><span>Legacy vs Acquisition</span></li>
+          <li><input type="checkbox" checked /><span>Recommendations</span></li>
+        </ul>
+        <p class="outline-section">Added via Assist</p>
+        <ul class="outline-list">
+          <li><input type="checkbox" checked /><span>Training themes + quotes</span></li>
+          <li><input type="checkbox" /><span>Appendix: eNPS by division</span></li>
+        </ul>
+        <button type="button" class="btn btn--secondary btn--sm" style="width:100%;margin-top:12px">+ Add blank slide</button>
+      </div>
+    </aside>
+
+    <!-- Canvas -->
+    <div>
+      <div class="stage">
+        <div class="slide-16x9">
+          <div class="slide-top"></div>
+          <div class="slide-body">
+            <p class="slide-eyebrow">Executive summary · 2025</p>
+            <h2 class="slide-title">Participation held strong; favorability steady</h2>
+            <div class="slide-kpis">
+              <div class="slide-kpi"><div class="l">Response</div><div class="v">75%</div></div>
+              <div class="slide-kpi"><div class="l">Respondents</div><div class="v">613</div></div>
+              <div class="slide-kpi"><div class="l">Favorability</div><div class="v">4.28</div></div>
+              <div class="slide-kpi"><div class="l">eNPS</div><div class="v">+18</div></div>
+            </div>
+            <ul class="slide-bullets">
+              <li>Overall favorability <strong>matches 2024</strong> (4.28 / 5); only 3 items below 4.0.</li>
+              <li><strong>Training</strong> continues a multi-year upward trend; safety remains among the highest-rated items.</li>
+              <li><strong>Pay</strong> remains the least favorable item; PTO improved YoY but still soft.</li>
+              <li>Acquisition favorability ran <strong>higher across categories</strong> than Legacy (see compare slide).</li>
+            </ul>
+            <p class="slide-cite">Sources: Wave 2025 marts · Overview KPIs · Highs/lows · Legacy/Acq category averages</p>
+          </div>
+          <div class="slide-footer-bar">
+            <span>Kimbel · Engage</span>
+            <span>Confidential · Exec session</span>
+            <span>3 / 12</span>
+          </div>
+        </div>
+      </div>
+      <p class="footer-note" style="margin-top:12px">Preview in our visual system. Content based on the 2025 wave.</p>
+    </div>
+
+    <!-- AI -->
+    <aside class="card ai-panel chat-panel" style="min-height:auto;max-height:none">
+      <div class="card-head"><h2>Generate slides</h2></div>
+      <div class="card-body" style="padding-bottom:8px">
+        <p style="margin:0 0 10px;font-size:12px;color:var(--text-muted)">Ask for slides in plain language. Assist proposes outline + draft copy citing live numbers and approved quotes.</p>
+        <div class="prompt-chips">
+          <button type="button" class="btn btn--secondary btn--sm" style="justify-content:flex-start;text-align:left">Add Legacy vs Acquisition category compare</button>
+          <button type="button" class="btn btn--secondary btn--sm" style="justify-content:flex-start;text-align:left">Slide on Safety themes with 2 quotes</button>
+          <button type="button" class="btn btn--secondary btn--sm" style="justify-content:flex-start;text-align:left">Appendix: eNPS by division</button>
+        </div>
+      </div>
+      <div class="chat-messages" style="border-top:1px solid var(--border)">
+        <div class="bubble bubble--user">Add a slide on Training themes with two representative quotes</div>
+        <div class="bubble bubble--bot">
+          Proposed: <strong>Training themes + quotes</strong>
+          <ul style="margin:8px 0 0;padding-left:16px;font-size:13px">
+            <li>Theme chart: career advancement, systems/software, certifications</li>
+            <li>2 approved quotes from Training open-ends</li>
+            <li>Footnote: YoY onboarding item split in 2025</li>
+          </ul>
+          <cite>Will use Themes · Training · approved quotes only</cite>
+          <div class="stack" style="margin-top:10px">
+            <button type="button" class="btn btn--primary btn--sm">Add to deck</button>
+            <button type="button" class="btn btn--ghost btn--sm">Edit brief</button>
+          </div>
+        </div>
+      </div>
+      <div class="chat-composer">
+        <input class="input" type="text" placeholder="Describe a slide to add…" />
+        <button type="button" class="btn btn--primary">Send</button>
+      </div>
+      <p class="guard-note">Export runs after you review drafts. Suppressed segments and restricted comments stay out.</p>
+    </aside>
+  </div>
+</body>
+</html>

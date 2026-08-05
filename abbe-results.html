@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Item results - Abbe preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="tokens.css" />
+  <style>
+    .hint {
+      background: var(--accent-dim);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      margin-bottom: 16px;
+      max-width: 78ch;
+    }
+    .results-layout {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .results-layout { grid-template-columns: 1fr; }
+    }
+    .cat-nav {
+      background: var(--surface);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-card);
+      padding: 8px;
+    }
+    .cat-nav button {
+      display: block; width: 100%; text-align: left;
+      border: none; background: transparent; cursor: pointer;
+      font: inherit; font-size: 13px; padding: 8px 10px; border-radius: 8px;
+      color: var(--text);
+    }
+    .cat-nav button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .cat-nav button.on { background: var(--accent-dim); font-weight: 650; color: var(--accent); }
+    .cat-nav .sec {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+      color: var(--text-muted); padding: 10px 10px 4px;
+    }
+    .compare-toggle {
+      display: inline-flex; gap: 4px; background: var(--surface-sunken);
+      padding: 3px; border-radius: 10px;
+    }
+    .compare-toggle button {
+      border: none; background: transparent; font: inherit; font-size: 12px; font-weight: 650;
+      padding: 6px 12px; border-radius: 8px; cursor: pointer; color: var(--text-muted);
+    }
+    .compare-toggle button.on { background: #fff; color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+    .compare-toggle button:disabled { opacity: 0.45; cursor: not-allowed; }
+    table.items { width: 100%; border-collapse: collapse; font-size: 13px; }
+    table.items th {
+      text-align: left; font-size: 10px; font-weight: 700; letter-spacing: 0.04em;
+      text-transform: uppercase; color: var(--text-muted);
+      background: var(--surface-table-header); padding: 8px 10px;
+    }
+    table.items th.num, table.items td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    table.items td { padding: 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    table.items tr:hover td { background: var(--surface-sunken); }
+    table.items tr.mover-up td { box-shadow: inset 3px 0 0 var(--status-ok); }
+    table.items tr.mover-dn td { box-shadow: inset 3px 0 0 var(--status-bad); }
+    .spark {
+      display: flex; align-items: flex-end; gap: 3px; height: 28px; justify-content: flex-end;
+    }
+    .spark span {
+      width: 8px; border-radius: 2px 2px 0 0; background: var(--viz-plan); display: block;
+    }
+    .spark span.cur { background: var(--viz-1); }
+    .delta-up { color: var(--status-ok); font-weight: 700; }
+    .delta-dn { color: var(--status-bad); font-weight: 700; }
+    .delta-flat { color: var(--text-muted); font-weight: 650; }
+    .toolbar {
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+      justify-content: space-between; margin-bottom: 12px;
+    }
+    .sort-links { font-size: 12px; color: var(--text-muted); }
+    .sort-links button {
+      border: none; background: none; color: var(--accent); font: inherit; font-size: 12px;
+      font-weight: 650; cursor: pointer; padding: 0 4px;
+    }
+    .foot-note { font-size: 12px; color: var(--text-muted); margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <a class="logo" href="abbe-dashboard.html"><span class="logo-mark">K</span> Kimbel</a>
+    <span class="header-divider" aria-hidden="true"></span>
+    <nav class="header-nav" aria-label="Primary">
+      <a class="product-link" href="abbe-dashboard.html">Engage</a>
+      <a href="abbe-dashboard.html">Overview</a>
+      <a class="active" href="abbe-results.html">Items</a>
+      <a href="ai-themes.html">Themes</a>
+      <a href="slides.html">Slides</a>
+    </nav>
+    <div class="header-spacer"></div>
+    <span class="user-chip"><span class="avatar">AH</span> Preview</span>
+  </header>
+
+  <main class="layout layout--wide">
+    <div class="lede">
+      <p class="lede-eyebrow">Abbe package · structured results</p>
+      <h1>Question-by-question</h1>
+      <p>Each survey item with last year, this year, and the change. Year-over-year is the default. Quarter-over-quarter will be available when you run more frequent waves.</p>
+      <p class="data-note"><strong>Sample data.</strong> Item scores follow the 2025 results. The segment filter is a simple demo shift, not exact Legacy/Acquisition cuts.</p>
+    </div>
+
+    <div class="hint">
+      Pick a category on the left. Sort by change to see the biggest movers. QoQ is shown but disabled until quarterly history exists.
+    </div>
+
+    <div class="results-layout">
+      <nav class="cat-nav" id="cat-nav" aria-label="Categories"></nav>
+
+      <section class="card">
+        <div class="card-head">
+          <h2 id="cat-title">Job satisfaction</h2>
+          <div class="compare-toggle" role="group" aria-label="Compare period">
+            <button type="button" class="on" id="cmp-yoy" data-cmp="yoy">YoY</button>
+            <button type="button" id="cmp-qoq" data-cmp="qoq" disabled title="Available when quarterly waves exist">QoQ</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="toolbar">
+            <div class="filter-bar" style="margin:0;padding:0;border:none;background:transparent">
+              <div class="field">
+                <label class="field-label" for="seg">Segment</label>
+                <select class="select" id="seg">
+                  <option value="all">All</option>
+                  <option value="legacy">Legacy</option>
+                  <option value="acq">Acquisition</option>
+                </select>
+              </div>
+            </div>
+            <div class="sort-links">
+              Sort:
+              <button type="button" id="sort-delta">Biggest change</button> ·
+              <button type="button" id="sort-score">Current score</button> ·
+              <button type="button" id="sort-survey">Survey order</button>
+            </div>
+          </div>
+
+          <div class="table-wrap" style="border:none;box-shadow:none;border-radius:0">
+            <table class="items">
+              <thead>
+                <tr>
+                  <th style="width:42%">Item</th>
+                  <th class="num" id="col-prior">2024</th>
+                  <th class="num">2025</th>
+                  <th class="num">Change</th>
+                  <th class="num">Trend</th>
+                </tr>
+              </thead>
+              <tbody id="tbody"></tbody>
+            </table>
+          </div>
+          <p class="foot-note" id="footnote"></p>
+        </div>
+      </section>
+    </div>
+
+    <p class="footer-note"><a href="abbe-dashboard.html">← Overview</a> · <a href="ai-themes.html">Themes →</a></p>
+  </main>
+
+  <script>
+    const CATS = {
+      jobs: {
+        title: "Job satisfaction",
+        note: "Career advancement clarity had the largest decrease after 2024’s biggest gain.",
+        items: [
+          { q: "I am satisfied with the type of work I do", y23: 4.40, y24: 4.45, y25: 4.44 },
+          { q: "My job makes good use of my skills and abilities", y23: 4.16, y24: 4.37, y25: 4.34 },
+          { q: "I feel valued for the work I contribute", y23: 3.96, y24: 4.19, y25: 4.19 },
+          { q: "I have a good work-life balance", y23: 3.85, y24: 3.91, y25: 3.89 },
+          { q: "I understand what is expected for career advancement", y23: 3.86, y24: 4.14, y25: 4.01 },
+          { q: "I am encouraged to explore growth or advancement opportunities", y23: 3.94, y24: 4.16, y25: 4.16 },
+          { q: "There is room for me to advance at Kimbel", y23: 3.90, y24: 4.14, y25: 4.03 },
+          { q: "I trust that if I do good work, I will be considered for a promotion", y23: 3.84, y24: 4.08, y25: 4.00 },
+        ],
+      },
+      pay: {
+        title: "Pay & benefits",
+        note: "PTO improved YoY but remains among the lowest-rated items overall.",
+        items: [
+          { q: "My compensation is fair for the work I do", y23: 3.76, y24: 3.78, y25: 3.75 },
+          { q: "I am satisfied with the benefits offered at Kimbel", y23: 4.14, y24: 4.36, y25: 4.32 },
+          { q: "I'm satisfied with the amount of vacation (PTO) I get", y23: 3.68, y24: 3.78, y25: 3.94 },
+        ],
+      },
+      train: {
+        title: "Training & development",
+        note: "*2025 split the 2024 onboarding/initial-training item into two questions.",
+        items: [
+          { q: "Onboarding: purpose, values, benefits, programs*", y23: null, y24: 4.05, y25: 4.39 },
+          { q: "Initial job-specific training prepared me*", y23: null, y24: 4.05, y25: 4.11 },
+          { q: "As much safety training as I need", y23: 4.27, y24: 4.37, y25: 4.44 },
+          { q: "As much ongoing technical training as I need", y23: 3.90, y24: 4.13, y25: 4.18 },
+          { q: "As much ongoing soft-skills training as I need", y23: 3.95, y24: 4.06, y25: 4.17 },
+        ],
+      },
+      safety: {
+        title: "Work environment - safety",
+        note: "Safety remains a top-tier strength.",
+        items: [
+          { q: "I feel physically safe in my work environment", y23: 4.41, y24: 4.54, y25: 4.57 },
+          { q: "Tools, knowledge, and equipment to keep me safe", y23: 4.44, y24: 4.56, y25: 4.55 },
+          { q: "My supervisor makes my safety a priority", y23: 4.34, y24: 4.47, y25: 4.46 },
+          { q: "Safety rules are consistently enforced", y23: 4.18, y24: 4.43, y25: 4.46 },
+        ],
+      },
+      trust: {
+        title: "Trust & belonging",
+        note: "Belonging softened slightly YoY; accountability is the leading open-end theme.",
+        items: [
+          { q: "I trust leadership, my supervisor, and my team members", y23: 4.30, y24: 4.39, y25: 4.33 },
+          { q: "I feel a sense of belonging at Kimbel", y23: 4.09, y24: 4.33, y25: 4.24 },
+        ],
+      },
+      engage: {
+        title: "Overall engagement",
+        note: "Intent to stay remains highly favorable.",
+        items: [
+          { q: "Overall, I am satisfied working at Kimbel", y23: 4.35, y24: 4.48, y25: 4.45 },
+          { q: "I plan to continue my career with Kimbel for at least two more years", y23: 4.55, y24: 4.54, y25: 4.53 },
+        ],
+      },
+    };
+
+    // Light segment offsets for demo (not exact deck cuts)
+    const SEG_SHIFT = { all: 0, legacy: -0.02, acq: 0.10 };
+
+    let catId = "jobs";
+    let sortMode = "survey";
+    let seg = "all";
+
+    function deltaClass(d) {
+      if (d == null || Math.abs(d) < 0.005) return "delta-flat";
+      return d > 0 ? "delta-up" : "delta-dn";
+    }
+    function fmt(n) {
+      return n == null ? "-" : n.toFixed(2);
+    }
+    function fmtDelta(d) {
+      if (d == null) return "-";
+      if (Math.abs(d) < 0.005) return "0.00";
+      return (d > 0 ? "+" : "") + d.toFixed(2);
+    }
+    function barH(v) {
+      if (v == null) return 4;
+      return Math.max(4, Math.round(((v - 3) / 2) * 26));
+    }
+
+    function rowsFor() {
+      const shift = SEG_SHIFT[seg] || 0;
+      const base = CATS[catId].items.map((it, i) => {
+        const prior = it.y24 == null ? null : +(it.y24 + shift).toFixed(2);
+        const curr = +(it.y25 + shift).toFixed(2);
+        const y23 = it.y23 == null ? null : +(it.y23 + shift).toFixed(2);
+        const d = prior == null ? null : +(curr - prior).toFixed(2);
+        return { ...it, i, prior, curr, y23, d };
+      });
+      if (sortMode === "delta") {
+        base.sort((a, b) => Math.abs(b.d || 0) - Math.abs(a.d || 0));
+      } else if (sortMode === "score") {
+        base.sort((a, b) => b.curr - a.curr);
+      }
+      return base;
+    }
+
+    function renderNav() {
+      const nav = document.getElementById("cat-nav");
+      nav.innerHTML = `<div class="sec">Categories</div>` + Object.entries(CATS).map(([id, c]) =>
+        `<button type="button" data-id="${id}" class="${id === catId ? "on" : ""}">${c.title}</button>`
+      ).join("");
+      nav.querySelectorAll("button").forEach((b) => {
+        b.addEventListener("click", () => {
+          catId = b.dataset.id;
+          sortMode = "survey";
+          render();
+        });
+      });
+    }
+
+    function render() {
+      renderNav();
+      const cat = CATS[catId];
+      document.getElementById("cat-title").textContent = cat.title;
+      document.getElementById("footnote").textContent = cat.note;
+      document.getElementById("col-prior").textContent = "2024";
+
+      const tb = document.getElementById("tbody");
+      tb.innerHTML = rowsFor().map((r) => {
+        const mover =
+          r.d != null && r.d <= -0.08 ? "mover-dn" :
+          r.d != null && r.d >= 0.08 ? "mover-up" : "";
+        return `<tr class="${mover}">
+          <td>${r.q}</td>
+          <td class="num">${fmt(r.prior)}</td>
+          <td class="num"><strong>${fmt(r.curr)}</strong></td>
+          <td class="num ${deltaClass(r.d)}">${fmtDelta(r.d)}</td>
+          <td class="num"><div class="spark" title="2023 · 2024 · 2025">
+            <span style="height:${barH(r.y23)}px"></span>
+            <span style="height:${barH(r.prior)}px"></span>
+            <span class="cur" style="height:${barH(r.curr)}px"></span>
+          </div></td>
+        </tr>`;
+      }).join("");
+    }
+
+    document.getElementById("seg").addEventListener("change", (e) => {
+      seg = e.target.value;
+      render();
+    });
+    document.getElementById("sort-delta").addEventListener("click", () => { sortMode = "delta"; render(); });
+    document.getElementById("sort-score").addEventListener("click", () => { sortMode = "score"; render(); });
+    document.getElementById("sort-survey").addEventListener("click", () => { sortMode = "survey"; render(); });
+
+    render();
+  </script>
+</body>
+</html>
